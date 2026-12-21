@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#183a2a">
+    <meta name="description" content="A simple, multilingual carol songbook for the service.">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Carol Songbook</title>
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Carol Songbook home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-name">CAROL<span>SONGBOOK</span></span>
+        </a>
+        <span class="service-tag">SERVICE EDITION</span>
+      </header>
+
+      <section class="control-bar" aria-label="Reading settings">
+        <div class="language-tabs" role="group" aria-label="Lyrics language">
+          <button type="button" class="language-tab is-active" data-language="en" aria-pressed="true">English</button>
+          <button type="button" class="language-tab" data-language="ml" aria-pressed="false">Manglish</button>
+          <button type="button" class="language-tab malayalam-tab" data-language="ms" aria-pressed="false" lang="ml">മലയാളം</button>
+        </div>
+        <div class="reading-tools">
+          <button type="button" class="tool-button font-button" id="font-down" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          <button type="button" class="tool-button font-button" id="font-up" aria-label="Increase text size" title="Increase text size">A+</button>
+          <button type="button" class="tool-button night-button" id="night-toggle" aria-label="Turn on night mode" title="Turn on night mode"><span aria-hidden="true">◐</span><span class="night-label">Night</span></button>
+        </div>
+      </section>
+
+      <main id="main-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>CAROL SONGBOOK</span><span>MADE FOR SINGING TOGETHER</span></footer>
+    </div>
+    <script src="./songs.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
