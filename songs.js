@@ -145,7 +145,7 @@ const carols = [
   {
     number: 9,
     youtubeUrl: "https://www.youtube.com/embed/wlNFKLldcac?si=0-1fxSxzxw5ZrBcV",
-    title: "വരുവിൻ വരുവിൻ മോദമോടെ",
+    title: "ചന്ദ്രനും താരങ്ങളും",
     manglish: "chandranum thaarangalum theliyunna",
     category: "Trending",
     lyrics: `വരുവിൻ വരുവിൻ മോദമോടെ

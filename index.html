@@ -14,27 +14,42 @@
     <div class="app-shell" id="app-shell">
       <header class="topbar">
         <a class="brand" href="./" aria-label="Carol Songbook home">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          <span class="brand-name">CAROL<span>SONGBOOK</span></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="brand-hat" viewBox="0 0 32 32">
+              <path fill="#d94f45" d="M5.2 21.9c4.3-1.8 7.1-5.3 9.2-9.2 2.2-4.1 5.1-6.8 9.2-8.5 1.2-.5 2.4.6 2 1.8l-1 3c1.6 3.1 2.9 6.4 3.7 10.1L5.2 21.9Z"></path>
+              <circle cx="25" cy="5.1" r="3.1" fill="#fff"></circle>
+              <path fill="#fff" d="M5.2 20.8c6.5-2 14-2.6 21.2-1.5 1.7.3 2.7 1.7 2.4 3.2-.3 1.5-1.7 2.5-3.3 2.2-6.4-1-12.5-.5-18.7 1.5-1.5.5-3.1-.3-3.6-1.7-.5-1.5.3-3.2 2-3.7Z"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Carol Songbook</span>
+            <!-- <span class="brand-subtitle">SERVICE EDITION</span> -->
+          </span>
         </a>
-        <span class="service-tag">SERVICE EDITION</span>
+        <div class="topbar-tools" aria-label="Reading settings">
+          <div class="language-tabs" role="group" aria-label="Lyrics language">
+            <button type="button" class="language-tab is-active" data-language="en" aria-pressed="true">English</button>
+            <button type="button" class="language-tab" data-language="ml" aria-pressed="false">Manglish</button>
+            <button type="button" class="language-tab malayalam-tab" data-language="ms" aria-pressed="false" lang="ml">മലയാളം</button>
+          </div>
+          <div class="reading-tools">
+            <button type="button" class="tool-button font-button" id="font-down" aria-label="Decrease text size" title="Decrease text size">A−</button>
+            <button type="button" class="tool-button font-button" id="font-up" aria-label="Increase text size" title="Increase text size">A+</button>
+            <button type="button" class="tool-button night-button" id="night-toggle" aria-label="Turn on night mode" title="Turn on night mode">
+              <svg class="night-icon night-icon-moon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+              <svg class="night-icon night-icon-sun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
       </header>
 
-      <section class="control-bar" aria-label="Reading settings">
-        <div class="language-tabs" role="group" aria-label="Lyrics language">
-          <button type="button" class="language-tab is-active" data-language="en" aria-pressed="true">English</button>
-          <button type="button" class="language-tab" data-language="ml" aria-pressed="false">Manglish</button>
-          <button type="button" class="language-tab malayalam-tab" data-language="ms" aria-pressed="false" lang="ml">മലയാളം</button>
-        </div>
-        <div class="reading-tools">
-          <button type="button" class="tool-button font-button" id="font-down" aria-label="Decrease text size" title="Decrease text size">A−</button>
-          <button type="button" class="tool-button font-button" id="font-up" aria-label="Increase text size" title="Increase text size">A+</button>
-          <button type="button" class="tool-button night-button" id="night-toggle" aria-label="Turn on night mode" title="Turn on night mode"><span aria-hidden="true">◐</span><span class="night-label">Night</span></button>
-        </div>
-      </section>
-
       <main id="main-content" tabindex="-1"></main>
-      <footer class="app-footer"><span>CAROL SONGBOOK</span><span>MADE FOR SINGING TOGETHER</span></footer>
+      <footer class="app-footer"><span>CAROL SONGBOOK</span><span>MADE WITH <span class="footer-heart" role="img" aria-label="love">♥</span> BY RG</span></footer>
     </div>
     <script src="./songs.js" defer></script>
     <script src="./app.js" defer></script>

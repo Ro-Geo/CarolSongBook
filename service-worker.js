@@ -1,4 +1,4 @@
-const CACHE_NAME = "carol-songbook-v8";
+const CACHE_NAME = "carol-songbook-v11";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./songs.js", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

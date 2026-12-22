@@ -37,36 +37,42 @@ function renderSongList() {
     (!query || songMatches(song, query)) &&
     (searchState.category === "all" || song.category === searchState.category)
   );
+  const categoryPills = [
+    `<button class="category-pill${searchState.category === "all" ? " is-active" : ""}" type="button" data-category="all" aria-pressed="${searchState.category === "all"}"><span>All</span><span class="category-count">${songs.length}</span></button>`,
+    ...categories.map((category) => {
+      const count = songs.filter((song) => song.category === category).length;
+      const selected = searchState.category === category;
+      return `<button class="category-pill${selected ? " is-active" : ""}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${selected}"><span>${escapeHtml(formatCategory(category))}</span><span class="category-count">${count}</span></button>`;
+    }),
+  ].join("");
+
   const rows = visibleSongs.map((song) => {
     const otherLanguage = availableLanguages.find((key) => key !== language);
-    const subtitle = otherLanguage ? `<span class="song-row-subtitle">${escapeHtml(song.titles[otherLanguage])}</span>` : "";
+    const subtitle = otherLanguage ? `<span class="song-row-subtitle" lang="${otherLanguage === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[otherLanguage])}</span>` : "";
     return `<button class="song-row" type="button" data-song-id="${song.id}" aria-label="Open song ${song.id}, ${escapeHtml(song.titles[language])}">
       <span class="song-number" aria-hidden="true">${song.id}</span>
-      <span class="song-row-copy"><span class="song-row-title" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[language])}</span>${subtitle}<span class="category-tag">${escapeHtml(formatCategory(song.category))}</span></span>
+      <span class="song-row-copy">
+        <span class="song-row-title" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[language])}</span>
+        <span class="song-row-meta"><span class="category-tag"><span class="category-dot" aria-hidden="true"></span>${escapeHtml(formatCategory(song.category))}</span>${subtitle ? `<span class="meta-separator" aria-hidden="true">·</span>${subtitle}` : ""}</span>
+      </span>
       <span class="song-chevron" aria-hidden="true">›</span>
     </button>`;
   }).join("");
 
-  const categoryOptions = categories.map((category) =>
-    `<option value="${escapeHtml(category)}" ${searchState.category === category ? "selected" : ""}>${escapeHtml(formatCategory(category))}</option>`
-  ).join("");
-
   mainContent.innerHTML = `<section class="home-view" aria-labelledby="home-title">
-    <p class="eyebrow">TONIGHT'S SONGS</p>
-    <h1 class="home-title" id="home-title">Carol songbook</h1>
-    <p class="song-count" aria-live="polite">${visibleSongs.length} ${visibleSongs.length === 1 ? "song" : "songs"}${query || searchState.category !== "all" ? " found" : " in this collection"}</p>
+    <div class="home-heading">
+      <div>
+        <p class="eyebrow">TONIGHT'S COLLECTION</p>
+        <h1 class="home-title" id="home-title">Carol songs</h1>
+      </div>
+      <p class="song-count" aria-live="polite">${visibleSongs.length} ${visibleSongs.length === 1 ? "song" : "songs"}${query || searchState.category !== "all" ? " found" : " in this collection"}</p>
+    </div>
     <label class="search-wrap">
       <span class="search-symbol" aria-hidden="true">⌕</span>
       <input id="song-search" type="search" inputmode="search" autocomplete="off" placeholder="Find by number, title or category" value="${escapeHtml(searchState.query)}" aria-label="Find a song by number, title or category">
       <button class="clear-search${searchState.query ? " is-visible" : ""}" type="button" aria-label="Clear search">×</button>
     </label>
-    <label class="category-filter" for="category-filter">
-      <span>Category</span>
-      <select id="category-filter" aria-label="Filter songs by category">
-        <option value="all" ${searchState.category === "all" ? "selected" : ""}>All categories</option>
-        ${categoryOptions}
-      </select>
-    </label>
+    <div class="category-pills" role="group" aria-label="Filter songs by category">${categoryPills}</div>
     <div class="song-list" aria-label="Songs">${rows || `<p class="empty-state">No songs match that search.</p>`}</div>
   </section>`;
 
@@ -83,9 +89,11 @@ function renderSongList() {
     renderSongList();
     mainContent.querySelector("#song-search").focus();
   });
-  mainContent.querySelector("#category-filter").addEventListener("change", (event) => {
-    searchState.category = event.target.value;
-    renderSongList();
+  mainContent.querySelectorAll(".category-pill").forEach((button) => {
+    button.addEventListener("click", () => {
+      searchState.category = button.dataset.category;
+      renderSongList();
+    });
   });
   mainContent.querySelectorAll("[data-song-id]").forEach((button) => {
     button.addEventListener("click", () => openSong(Number(button.dataset.songId)));
@@ -143,13 +151,17 @@ function renderSong(songId) {
       <button class="back-button" type="button"><span class="back-arrow" aria-hidden="true">‹</span>All songs</button>
       <span class="reader-index">${songIndex + 1} / ${songs.length}</span>
     </div>
-    <section class="song-page" aria-label="Song lyrics">
-      <p class="eyebrow" style="margin-top: 20px">SONG ${song.id}</p>
+    <header class="song-intro">
+      <p class="eyebrow">SONG ${song.id}</p>
       <h1 class="reader-title" id="reader-title" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[language])}</h1>
-      <p class="reader-category"><span class="category-tag">${escapeHtml(formatCategory(song.category))}</span></p>
-      ${player}
-      ${embedNotice}
+      <p class="reader-category"><span class="category-tag"><span class="category-dot" aria-hidden="true"></span>${escapeHtml(formatCategory(song.category))}</span></p>
+    </header>
+    ${player}
+    ${embedNotice}
+    <section class="song-page" aria-label="Song lyrics">
+      <div class="song-lyrics">
       ${lyrics}
+      </div>
       <span class="page-number" aria-hidden="true">${song.id}</span>
     </section>
     <nav class="reader-navigation" aria-label="Song navigation">
