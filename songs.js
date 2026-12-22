@@ -136,7 +136,7 @@ const carols = [
   },
   {
     number: 8,
-    youtubeUrl: "",
+    youtubeUrl: "https://www.youtube.com/embed/alXuG0Npehg?si=Z0dHQsz3nI60Vcfw",
     title: "മിന്നാമിന്നിപ്പോലെ മിന്നി താരമെന്നും",
     manglish: "minnaaminnippole minni thaaramennum",
     lyrics: `മിന്നാമിന്നിപ്പോലെ മിന്നി താരമെന്നും
@@ -225,7 +225,7 @@ const carols = [
   },
   {
     number: 12,
-    youtubeUrl: "",
+    youtubeUrl: "https://www.youtube.com/embed/ai1s7h10iPk?si=ojvkJ9hYRedm-bZw",
     title: "താരകം പൊൻ താരകം",
     manglish: "thaarakam pon thaarakam",
     lyrics: `താരകം പൊൻ താരകം
@@ -393,7 +393,7 @@ Plumcake ഉണ്ടെങ്കിൽ താട്ടേ
   },
   {
     number: 19,
-    youtubeUrl: "",
+    youtubeUrl: "https://www.youtube.com/embed/K9fO6G_AIk4?si=wD8H_z7Gw-Pf5jkg",
     category: "Trending",
     title: "മാലോരെ നിങ്ങളറിഞ്ഞോ",
     manglish: "maalore ningalarinjo",
@@ -443,7 +443,7 @@ HAPPY HAPPY HAPPY HAPPY HAPPY NIGHT (2)
   },
   {
     number: 21,
-    youtubeUrl: "",
+    youtubeUrl: "https://www.youtube.com/embed/OpVzxFdkJ1I?si=m4jDr7sseyimqqaY",
     category: "Trending",
     title: "പള്ളി മേടയിൽ മെല്ലെ മണികൾ",
     manglish: "palli medayil melle manikal",
@@ -488,7 +488,7 @@ HAPPY HAPPY HAPPY HAPPY HAPPY NIGHT (2)
   },
   {
     number: 23,
-    youtubeUrl: "",
+    youtubeUrl: "https://www.youtube.com/embed/g-OF7KGyDis?si=rh6uLe6ST3oFdvrA",
     title: "We wish you a Merry Christmas",
     manglish: "We wish you a Merry Christmas",
     lyrics: `We wish you a Merry Christmas,
@@ -499,7 +499,7 @@ We wish you a Merry Christmas and a Happy New Year!`,
   },
   {
     number: 24,
-    youtubeUrl: "",
+    youtubeUrl: "https://www.youtube.com/embed/3CWJNqyub3o?si=fOsrNy-pZpGoDSIn",
     title: "Jingle bells",
     manglish: "Jingle bells",
     lyrics: `Jingle bells, jingle bells
