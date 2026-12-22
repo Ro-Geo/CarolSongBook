@@ -1,12 +1,13 @@
 const carols = [
   {
     number: 1,
+    youtubeUrl: "",
     title: "പ്രഭവിതറും സുന്ദര രാവിൽ",
-    manglish: "",
+    manglish: "prabhavitarum sundara raavil",
     lyrics: `പ്രഭവിതറും സുന്ദര രാവിൽ
 ബത്ലഹേം പട്ടണ നടുവിൽ ദൈവത്തിന്
 ഓമന മകനായി
-യേശു പിറന്നല്ലോ ഇന്ന്
+യേശു പിറന്നല്ലോ... ഇന്ന്
 യേശു പിറന്നല്ലോ
 
 ആദിവസേ അമ്പരദേശേ
@@ -14,16 +15,13 @@ const carols = [
 അതു കണ്ടിട്ടാട്ടിടയന്മാർ
 യാത്ര തിരിച്ചല്ലോ
 
-താരശോഭ കണ്ടു ഗോശാലയേവാ
-പൊന്നും മൂരും കുന്തിരിക്കം ഏന്തിവാ
-(യേശുസുതാ ... ഹല്ലേലുയ്യ)
-
 (പ്രഭവിതറും)`,
   },
   {
     number: 2,
+    youtubeUrl: "",
     title: "ബേത്ലഹേം ഗോശാലയിൽ യേശു പിറന്നു",
-    manglish: "",
+    manglish: "bethlehem goshayil yeshu pirannu",
     lyrics: `ബേത്ലഹേം ഗോശാലയിൽ യേശു പിറന്നു
 മാനവനായ് ദൂത് പേറി പാറി നടന്നു (2)
 യേശുസുതാ ... ഹല്ലേലുയ്യ
@@ -39,8 +37,9 @@ const carols = [
   },
   {
     number: 3,
+    youtubeUrl: "",
     title: "വരുവരുഹേ വരുശിശുവിനെ കാണുവാൻ",
-    manglish: "",
+    manglish: "varuvaru he varu shishuvine kaanuvaan",
     lyrics: `വരുവരുഹേ വരുശിശുവിനെ കാണുവാൻ
 മാലാഖമാർ പാടുന്നു ബേത്ലഹേമിൽ
 പോയിടാം
@@ -55,8 +54,9 @@ const carols = [
   },
   {
     number: 4,
+    youtubeUrl: "",
     title: "ശാന്ത രാത്രി തിരുരാത്രി",
-    manglish: "",
+    manglish: "shantha raatri thiruraatri",
     lyrics: `ശാന്ത രാത്രി തിരുരാത്രി
 പുൽക്കുടിലിൽ പൂത്തൊരു രാത്രി
 വിണ്ണിത്താരകൾ ദൂതിറങ്ങിയ
@@ -73,8 +73,9 @@ const carols = [
   },
   {
     number: 5,
+    youtubeUrl: "",
     title: "പച്ചവിരിച്ച പാടത്ത്",
-    manglish: "",
+    manglish: "pachchaviricch padath",
     lyrics: `പച്ചവിരിച്ച പാടത്ത് പുൽക്കൂടിന്റെ മുറ്റത്ത്
 പുഞ്ചിരി തൂകി കൊഞ്ചി കൊഞ്ചി
 പാടുവതെന്തേ മാലാഖേ (2)
@@ -91,11 +92,10 @@ const carols = [
   },
   {
     number: 6,
-    title: "ഭൂവാസികളേ യഹോവയ്ക്കാർപ്പിടുവിൻ",
-    manglish: "",
-    lyrics: `ഭൂവാസികളേ യഹോവയ്ക്കാർപ്പിടുവിൻ
-എന്ന രീതി
-ഭൂവാസികളേ മശിഹാ ജാതനായി (2)
+    youtubeUrl: "",
+    title: "ഭൂവാസികളേ മശിഹാ ജാതനായി",
+    manglish: "bhuvasikale mashiha jaathanayi",
+    lyrics: `ഭൂവാസികളേ മശിഹാ ജാതനായി (2)
 സന്തോഷത്തോടെ വന്നു കൂടുവിൻ
 സംഗീതത്തോടെ വന്നു പാടുവിൻ
 അവൻ രക്ഷകനല്ലോ സ്തുതി എന്നുമുള്ളത്
@@ -110,8 +110,9 @@ const carols = [
   },
   {
     number: 7,
+    youtubeUrl: "",
     title: "രാജാവിൻ രാജാവെഴുന്നള്ളുന്നു",
-    manglish: "",
+    manglish: "raajaavin raajaa vezunnaallunnu",
     lyrics: `രാജാവിൻ രാജാവെഴുന്നള്ളുന്നു
 ദേവന്റെ ദേവൻ എഴുന്നള്ളുന്നു
 മലർവീഥിയൊരുക്കി മാലാഖമാർ
@@ -128,8 +129,9 @@ const carols = [
   },
   {
     number: 8,
+    youtubeUrl: "",
     title: "മിന്നാമിന്നിപ്പോലെ മിന്നി താരമെന്നും",
-    manglish: "",
+    manglish: "minnaaminnippole minni thaaramennum",
     lyrics: `മിന്നാമിന്നിപ്പോലെ മിന്നി താരമെന്നും
 കണ്ണീരിന്റെ മണ്ണിൽ മന്നാ പെയ്തുവല്ലോ (2)
 ആഹാ ഉന്നതനെ വാഴ്ത്തീടാം ഉച്ച സ്വരത്തോടെ
@@ -142,8 +144,10 @@ const carols = [
   },
   {
     number: 9,
+    youtubeUrl: "https://www.youtube.com/embed/wlNFKLldcac?si=0-1fxSxzxw5ZrBcV",
     title: "വരുവിൻ വരുവിൻ മോദമോടെ",
-    manglish: "",
+    manglish: "chandranum thaarangalum theliyunna",
+    category: "Trending",
     lyrics: `വരുവിൻ വരുവിൻ മോദമോടെ
 പുൽക്കൂട്ടിൽ ചെന്നൊന്നു കണ്ടീടാം (2)
 ചന്ദ്രനും ... താരങ്ങളും
@@ -164,8 +168,9 @@ const carols = [
   },
   {
     number: 10,
+    youtubeUrl: "https://www.youtube.com/embed/FNu5cKGvHG8?si=uOX6jciYT5bjZnsC",
     title: "ഗബ്രിയേലിന്റെ ദർശന സാഫല്യമായ്",
-    manglish: "",
+    manglish: "gabriyelinte darshan saaphalymaay",
     lyrics: `ഗബ്രിയേലിന്റെ ദർശന സാഫല്യമായ്
 സർവ്വലോകർക്കും നന്മയേകും
 കാരുണ്യമായ്
@@ -186,8 +191,10 @@ const carols = [
   },
   {
     number: 11,
+    youtubeUrl: "",
     title: "ബത്ലഹേമിൽ കാലിത്തൊട്ടിയതിൽ",
-    manglish: "",
+    manglish: "bethlehemil kaalithottiyathil",
+    category: "Prayer",
     lyrics: `ബത്ലഹേമിൽ കാലിത്തൊട്ടിയതിൽ
 ലോകത്തിന് പതിയെ
 പെറ്റവളെ ഗുണവിളനിലമേ
@@ -199,8 +206,9 @@ const carols = [
   },
   {
     number: 12,
+    youtubeUrl: "",
     title: "താരകം പൊൻ താരകം",
-    manglish: "",
+    manglish: "thaarakam pon thaarakam",
     lyrics: `താരകം പൊൻ താരകം
 പൊൻ താരകം മിന്നി
 ബേത്ലഹേമിൻ രാജകുമാരൻ
@@ -218,8 +226,10 @@ const carols = [
   },
   {
     number: 13,
-    title: "മുത്തേ മുത്തേ മുത്തേ മുത്തേ പൊന്നോമനേ",
-    manglish: "",
+    youtubeUrl: "https://www.youtube.com/embed/XSmyAgW_Aqg?si=1iWr08xRzvjMK-fc",
+    title: "മുത്തേ മുത്തേ",
+    manglish: "muththe muththe muththe muththe ponnomanee",
+    category: "Trending",
     lyrics: `മുത്തേ മുത്തേ മുത്തേ മുത്തേ പൊന്നോമനേ
 നിന്നെ കാണാൻ കൊതിച്ചൊരു നാളിൽ
 മഞ്ഞു പെയ്യുന്ന താഴ്വരയിൽ
@@ -237,8 +247,10 @@ const carols = [
   },
   {
     number: 14,
+    youtubeUrl: "https://www.youtube.com/embed/ke411NlX2R4?si=f8AGuufKy8vK-Daz",
     title: "കണ്ണും കണ്ണും കാത്തിരുന്നു",
-    manglish: "",
+    manglish: "kannum kannum kaathirunnu",
+    category: "Trending",
     lyrics: `കണ്ണും കണ്ണും കാത്തിരുന്നു
 മണ്ണിലൊരു പൈതലിനായ്
 കാതോട് കാതോരം കേട്ടിരുന്നു
@@ -262,7 +274,9 @@ const carols = [
   },
   {
     number: 15,
+    youtubeUrl: "",
     title: "എന്തിനീ പുൽക്കൂട്ടിൽ വന്നു പിറന്നു",
+    category: "Parody",
     manglish: "",
     lyrics: `എന്തിനീ പുൽക്കൂട്ടിൽ വന്നു പിറന്നു
 നീ കാലികൾ തൻ നടുവിൽ
@@ -273,16 +287,41 @@ const carols = [
 പാപികളെ മാറോട് അടയ്ക്കുന്ന
 അൻപിന്റെ രൂപിയാണവൻ
 
-എന്തിനീ ... കരയാവാൻ കടലാവാൻ
+എന്തിനീ ... 
+കരയാവാൻ കടലാവാൻ
 കാൽവരി ഏറിയവൻ
 പുണ്യനാഥന്റെ പെരുന്നാൾ
 തിരുനാളിൽ സ്തുതിഗീതം
 ആർത്തു പാടിടാം എന്തിനീ`,
   },
+
+  {
+    number: 16,
+    youtubeUrl: "",
+    title: "We wish you a Merry Christmas",
+    manglish: "We wish you a Merry Christmas",
+    lyrics: `We wish you a Merry Christmas,
+We wish you a Merry Christmas,
+We wish you a Merry Christmas, and a Happy New Year!
+Good tidings we bring to you and your kin,
+We wish you a Merry Christmas and a Happy New Year!`,
+  },
+  {
+    number: 17,
+    youtubeUrl: "",
+    title: "Jingle bells",
+    manglish: "Jingle bells",
+    lyrics: `Jingle bells, jingle bells
+Jingle all the way
+Oh, what fun it is to ride
+In a one-horse open sleigh, oh`,
+  },
 ];
 
 window.CAROL_SONGS = carols.map((carol) => ({
   id: carol.number,
+  category: carol.category || "classic",
+  youtubeUrl: carol.youtubeUrl || "",
   titles: {
     ...(carol.manglish ? { ml: carol.manglish } : {}),
     ms: carol.title,

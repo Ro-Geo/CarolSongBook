@@ -1,10 +1,10 @@
 const songs = window.CAROL_SONGS;
-const languageNames = { en: "English", ml: "Manglish", ms: "Malayalam" };
 const languageKeys = ["en", "ml", "ms"];
 const availableLanguages = languageKeys.filter((key) => songs.every((song) => song.titles[key] && song.lyrics[key]));
+const categories = [...new Set(songs.map((song) => song.category))].sort();
 const appShell = document.querySelector("#app-shell");
 const mainContent = document.querySelector("#main-content");
-const searchState = { query: "" };
+const searchState = { query: "", category: "all" };
 
 let language = availableLanguages[0] || "ms";
 let activeSongId = null;
@@ -27,31 +27,45 @@ function normalizeText(value) {
 }
 
 function songMatches(song, query) {
-  const searchText = normalizeText(`${song.id} ${Object.values(song.titles).join(" ")}`);
+  const searchText = normalizeText(`${song.id} ${song.category} ${Object.values(song.titles).join(" ")}`);
   return searchText.includes(query);
 }
 
 function renderSongList() {
   const query = normalizeText(searchState.query);
-  const visibleSongs = songs.filter((song) => !query || songMatches(song, query));
+  const visibleSongs = songs.filter((song) =>
+    (!query || songMatches(song, query)) &&
+    (searchState.category === "all" || song.category === searchState.category)
+  );
   const rows = visibleSongs.map((song) => {
     const otherLanguage = availableLanguages.find((key) => key !== language);
     const subtitle = otherLanguage ? `<span class="song-row-subtitle">${escapeHtml(song.titles[otherLanguage])}</span>` : "";
     return `<button class="song-row" type="button" data-song-id="${song.id}" aria-label="Open song ${song.id}, ${escapeHtml(song.titles[language])}">
       <span class="song-number" aria-hidden="true">${song.id}</span>
-      <span class="song-row-copy"><span class="song-row-title" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[language])}</span>${subtitle}</span>
+      <span class="song-row-copy"><span class="song-row-title" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[language])}</span>${subtitle}<span class="category-tag">${escapeHtml(formatCategory(song.category))}</span></span>
       <span class="song-chevron" aria-hidden="true">›</span>
     </button>`;
   }).join("");
 
+  const categoryOptions = categories.map((category) =>
+    `<option value="${escapeHtml(category)}" ${searchState.category === category ? "selected" : ""}>${escapeHtml(formatCategory(category))}</option>`
+  ).join("");
+
   mainContent.innerHTML = `<section class="home-view" aria-labelledby="home-title">
     <p class="eyebrow">TONIGHT'S SONGS</p>
     <h1 class="home-title" id="home-title">Carol songbook</h1>
-    <p class="song-count" aria-live="polite">${visibleSongs.length} ${visibleSongs.length === 1 ? "song" : "songs"}${query ? " found" : " in this collection"}</p>
+    <p class="song-count" aria-live="polite">${visibleSongs.length} ${visibleSongs.length === 1 ? "song" : "songs"}${query || searchState.category !== "all" ? " found" : " in this collection"}</p>
     <label class="search-wrap">
       <span class="search-symbol" aria-hidden="true">⌕</span>
-      <input id="song-search" type="search" inputmode="search" autocomplete="off" placeholder="Find by number or title" value="${escapeHtml(searchState.query)}" aria-label="Find a song by number or title">
+      <input id="song-search" type="search" inputmode="search" autocomplete="off" placeholder="Find by number, title or category" value="${escapeHtml(searchState.query)}" aria-label="Find a song by number, title or category">
       <button class="clear-search${searchState.query ? " is-visible" : ""}" type="button" aria-label="Clear search">×</button>
+    </label>
+    <label class="category-filter" for="category-filter">
+      <span>Category</span>
+      <select id="category-filter" aria-label="Filter songs by category">
+        <option value="all" ${searchState.category === "all" ? "selected" : ""}>All categories</option>
+        ${categoryOptions}
+      </select>
     </label>
     <div class="song-list" aria-label="Songs">${rows || `<p class="empty-state">No songs match that search.</p>`}</div>
   </section>`;
@@ -69,9 +83,35 @@ function renderSongList() {
     renderSongList();
     mainContent.querySelector("#song-search").focus();
   });
+  mainContent.querySelector("#category-filter").addEventListener("change", (event) => {
+    searchState.category = event.target.value;
+    renderSongList();
+  });
   mainContent.querySelectorAll("[data-song-id]").forEach((button) => {
     button.addEventListener("click", () => openSong(Number(button.dataset.songId)));
   });
+}
+
+function formatCategory(category) {
+  return category.charAt(0).toUpperCase() + category.slice(1);
+}
+
+function getYouTubeEmbedUrl(value) {
+  if (!value) return null;
+
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+
+  const allowedHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"];
+  const videoId = url.pathname.match(/^\/embed\/([\w-]{11})\/?$/)?.[1];
+  if (url.protocol !== "https:" || !allowedHosts.includes(url.hostname) || !videoId) return null;
+
+  url.searchParams.set("controls", "1");
+  return url.href;
 }
 
 function renderSong(songId) {
@@ -87,6 +127,16 @@ function renderSong(songId) {
     ${block.label ? `<h2 class="lyric-label">${escapeHtml(block.label)}</h2>` : ""}
     ${block.lines.map((line) => `<p class="lyric-line" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(line)}</p>`).join("")}
   </section>`).join("");
+  const embedUrl = getYouTubeEmbedUrl(song.youtubeUrl);
+  const player = embedUrl ? `<section class="youtube-player" aria-label="Listen to this song">
+    <h2>Listen to this song</h2>
+    <div class="video-frame"><iframe src="${escapeHtml(embedUrl)}" title="YouTube video for ${escapeHtml(song.titles[language])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </section>` : "";
+  const embedNotice = embedUrl && location.protocol === "file:"
+    ? `<p class="media-help" role="note">YouTube playback requires opening this app from localhost or a website, not directly from a file.</p>`
+    : !embedUrl && song.youtubeUrl
+      ? `<p class="media-help" role="note">Add a valid YouTube embed URL, such as <code>https://www.youtube.com/embed/VIDEO_ID</code>.</p>`
+      : "";
 
   mainContent.innerHTML = `<article class="reader-view" aria-labelledby="reader-title">
     <div class="reader-topline">
@@ -96,7 +146,9 @@ function renderSong(songId) {
     <section class="song-page" aria-label="Song lyrics">
       <p class="eyebrow" style="margin-top: 20px">SONG ${song.id}</p>
       <h1 class="reader-title" id="reader-title" lang="${language === "ms" ? "ml" : "en"}">${escapeHtml(song.titles[language])}</h1>
-      <p class="reader-subtitle">${languageNames[language]} edition</p>
+      <p class="reader-category"><span class="category-tag">${escapeHtml(formatCategory(song.category))}</span></p>
+      ${player}
+      ${embedNotice}
       ${lyrics}
       <span class="page-number" aria-hidden="true">${song.id}</span>
     </section>
